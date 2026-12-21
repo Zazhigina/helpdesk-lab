@@ -23,7 +23,7 @@ Java 21, Spring Boot, PostgreSQL 16, Flyway, JWT, Mailpit. Интерфейс в
 
 Установи JDK 21. Если запускал полный стенд, сначала выполни `docker compose down`. Затем запусти `docker compose up -d --wait db mail`. Открой pom.xml как Maven-проект и запусти класс lab.Helpdesk. База helpdesk доступна на localhost:55432, пользователь lab, учебный пароль local-lab.
 
-В Windows используй `.\mvnw.cmd verify` для тестов и `.\mvnw.cmd spring-boot:run` для старта без IDE. В Linux и macOS — `./mvnw verify` и `./mvnw spring-boot:run`. Тесты API требуют работающей PostgreSQL. После изменения кода в режиме полного Compose повтори `docker compose up --build`.
+В Windows используй `.\mvnw.cmd verify` для тестов и `.\mvnw.cmd spring-boot:run` для старта без IDE. В Linux и macOS — `sh ./mvnw verify` и `sh ./mvnw spring-boot:run`. Тесты API требуют работающей PostgreSQL. После изменения кода в режиме полного Compose повтори `docker compose up --build`.
 
 ## Первый Pull Request
 

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Линия · Обращения</title><link rel="stylesheet" href="style.css">
+<header><strong>Линия</strong><a href="/swagger-ui/index.html" target="_blank">API ↗</a>
+<a href="http://localhost:8025" target="_blank">Почта ↗</a><select aria-label="Учебный аккаунт" id="account">
+<option value="qa">Анна · QA</option><option value="dev">Илья · Разработчик</option>
+<option value="dev2">Лена · Разработчик</option><option value="support">Олег · Поддержка</option>
+<option value="lead">Мария · Менеджер</option></select></header>
+<main><p role="alert" id="error"></p><section><h1>Обращения</h1><button id="reload">Обновить</button>
+<button class="primary" id="create">+ Создать</button></section>
+<div class="grid"><nav id="list"></nav><article id="detail"></article></div></main>
+<dialog id="modal"><form id="draft"><section><h2>Новое обращение</h2><button type="button" id="cancel">Закрыть</button></section>
+<label>Категория<select name="category"><option value="BUG">Ошибка в коде</option><option value="QUESTION">Вопрос пользователя</option><option value="TEST">Тестирование</option><option value="APPROVAL">Согласование</option></select></label>
+<label>Заголовок<input required maxlength="120" name="title"></label>
+<label>Описание<textarea required maxlength="3000" name="description"></textarea></label>
+<button class="primary">Создать обращение</button></form></dialog>
+<script src="app.js"></script></html>

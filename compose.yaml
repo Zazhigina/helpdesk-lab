@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: helpdesk
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: local-lab
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["tickets:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d helpdesk"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  mail:
+    image: axllent/mailpit:v1.21.8
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+  app:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/helpdesk
+      SPRING_MAIL_HOST: mail
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+volumes:
+  tickets:
